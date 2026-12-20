@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Swora</h2>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#products">Products</a>
+            <a href="#sales">Sales</a>
+            <a href="#reports">Reports</a>
+        </nav>
+    </div>
+
+    <main class="main-content">
+        <section class="page-section active" id="dashboard">
+            <h1>Dashboard Overview</h1>
+            <p>Welcome to your Business Management System.</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Revenue</h3>
+                    <h2>Rs. 14,750</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Units Sold</h3>
+                    <h2>25</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Total Inventory</h3>
+                    <h2>Rs. 94,700</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Low Stock Products</h3>
+                    <h2>2</h2>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section class="products-section page-section" id="products">
+
+            <h2>Products & Inventory</h2>
+            <p>Manage your available products and stock levels.</p>
+
+            <div class="product-actions">
+                <input type="text" placeholder="Search products..." id="productSearch">
+
+                <button type="button" id="addProductBtn">
+                    + Add Product
+                </button>
+            </div>
+            <div id="productForm" class="product-form" style="display: none;">
+                <h3>Add New Product</h3>
+
+                <input type="text" id="newProductId" placeholder="Product ID">
+                <input type="text" id="newProductName" placeholder="Product Name">
+                <input type="text" id="newCategory" placeholder="Category">
+                <input type="number" id="newPrice" placeholder="Unit Price">
+                <input type="number" id="newStock" placeholder="Stock Quantity">
+
+                <button type="button" id="saveProductBtn">Save Product</button>
+            </div>
+
+            <table id="productsTable">
+
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Unit Price</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>P001</td>
+                        <td>Ceramic Mug</td>
+                        <td>Home</td>
+                        <td>Rs. 500</td>
+                        <td>25</td>
+                        <td>Available</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P002</td>
+                        <td>Cotton Tote Bag</td>
+                        <td>Accessories</td>
+                        <td>Rs. 800</td>
+                        <td>15</td>
+                        <td>Available</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P003</td>
+                        <td>Notebook</td>
+                        <td>Stationery</td>
+                        <td>Rs. 250</td>
+                        <td>40</td>
+                        <td>Available</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P004</td>
+                        <td>Water Bottle</td>
+                        <td>Accessories</td>
+                        <td>Rs. 650</td>
+                        <td>8</td>
+                        <td>Reorder</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P005</td>
+                        <td>Desk Lamp</td>
+                        <td>Electronics</td>
+                        <td>Rs. 1,500</td>
+                        <td>12</td>
+                        <td>Available</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P006</td>
+                        <td>Pen Set</td>
+                        <td>Stationery</td>
+                        <td>Rs. 200</td>
+                        <td>50</td>
+                        <td>Available</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P007</td>
+                        <td>Backpack</td>
+                        <td>Accessories</td>
+                        <td>Rs. 1,800</td>
+                        <td>5</td>
+                        <td>Reorder</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>P008</td>
+                        <td>Mouse</td>
+                        <td>Electronics</td>
+                        <td>Rs. 900</td>
+                        <td>20</td>
+                        <td>Available</td>
+                        <td><button class="edit-btn">Edit</button>
+                            <button class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+        <section class="products-section page-section" id="sales">
+
+            <h2>Sales Records</h2>
+            <p>View and track your business sales transactions.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Date</th>
+                        <th>Product ID</th>
+                        <th>Quantity</th>
+                        <th>Unit Price</th>
+                        <th>Total Sales</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>S001</td>
+                        <td>2026-12-01</td>
+                        <td>P001</td>
+                        <td>2</td>
+                        <td>Rs. 500</td>
+                        <td>Rs. 1,000</td>
+                    </tr>
+                    <tr>
+                        <td>S002</td>
+                        <td>2026-12-02</td>
+                        <td>P002</td>
+                        <td>4</td>
+                        <td>Rs. 800</td>
+                        <td>Rs. 3,200</td>
+                    </tr>
+                    <tr>
+                        <td>S003</td>
+                        <td>2026-12-03</td>
+                        <td>P003</td>
+                        <td>1</td>
+                        <td>Rs. 250</td>
+                        <td>Rs. 250</td>
+                    </tr>
+                    <tr>
+                        <td>S004</td>
+                        <td>2026-12-04</td>
+                        <td>P002</td>
+                        <td>3</td>
+                        <td>Rs. 800</td>
+                        <td>Rs. 2,400</td>
+                    </tr>
+                    <tr>
+                        <td>S005</td>
+                        <td>2026-12-05</td>
+                        <td>P004</td>
+                        <td>2</td>
+                        <td>Rs. 650</td>
+                        <td>Rs. 1,300</td>
+                    </tr>
+                    <tr>
+                        <td>S006</td>
+                        <td>2026-12-06</td>
+                        <td>P006</td>
+                        <td>5</td>
+                        <td>Rs. 200</td>
+                        <td>Rs. 1,000</td>
+                    </tr>
+                    <tr>
+                        <td>S007</td>
+                        <td>2026-12-07</td>
+                        <td>P007</td>
+                        <td>1</td>
+                        <td>Rs. 1,800</td>
+                        <td>Rs. 1,800</td>
+                    </tr>
+                    <tr>
+                        <td>S008</td>
+                        <td>2026-12-08</td>
+                        <td>P008</td>
+                        <td>2</td>
+                        <td>Rs. 900</td>
+                        <td>Rs. 1,800</td>
+                    </tr>
+                    <tr>
+                        <td>S009</td>
+                        <td>2026-12-09</td>
+                        <td>P001</td>
+                        <td>3</td>
+                        <td>Rs. 500</td>
+                        <td>Rs. 1,500</td>
+                    </tr>
+                    <tr>
+                        <td>S010</td>
+                        <td>2026-12-10</td>
+                        <td>P003</td>
+                        <td>2</td>
+                        <td>Rs. 250</td>
+                        <td>Rs. 500</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+        <section class="page-section" id="reports">
+            <h1>Reports</h1>
+            <p>View your business sales and inventory reports here.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
